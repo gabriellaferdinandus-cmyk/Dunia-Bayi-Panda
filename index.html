@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐼 DUNIA BAYI PANDA · Cocokkan Gambar Lucu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #b8e1d9, #a1d2ce);
+            background-image: radial-gradient(circle at 10% 30%, #f0fff3 5%, transparent 30%),
+                              radial-gradient(circle at 90% 70%, #ffe1b9 8%, transparent 35%),
+                              linear-gradient(145deg, #c4e6e1, #b1dad3);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .panda-world {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 251, 235, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 90px 90px 60px 60px;
+            padding: 30px 30px 40px;
+            box-shadow: 0 25px 35px rgba(34, 87, 73, 0.4), 0 0 0 8px #ffdbb5, 0 0 0 16px #ffefc0;
+            border: 4px solid white;
+            position: relative;
+        }
+
+        /* hiasan awan */
+        .cloud-deco {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            margin-top: -15px;
+            margin-bottom: 5px;
+        }
+
+        .cloud {
+            font-size: 3rem;
+            filter: drop-shadow(4px 8px 6px #79a3a3);
+            opacity: 0.8;
+        }
+
+        /* header panda */
+        .panda-header {
+            background: #ffb59e;
+            background: linear-gradient(145deg, #ffb48a, #ff9d7c);
+            border-radius: 120px;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 6px solid #fffdf6;
+            box-shadow: 0 12px 0 #c0564a, 0 15px 25px #76322b;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .panda-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .panda-logo span {
+            font-size: 3.5rem;
+            filter: drop-shadow(2px 8px 4px #572e24);
+        }
+
+        .panda-logo h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #fffbe3;
+            text-shadow: 3px 3px 0 #b35e4a, 5px 5px 0 #522a21;
+            letter-spacing: 3px;
+        }
+
+        .bamboo-score {
+            background: #43663b;
+            padding: 12px 30px;
+            border-radius: 60px;
+            border: 4px solid #f9e084;
+            box-shadow: inset 0 -3px 0 #1f331c, 0 10px 0 #2b4025;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bamboo-icon {
+            font-size: 2rem;
+        }
+
+        .score-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fffbc2;
+            text-shadow: 0 0 8px #fefb9e;
+        }
+
+        /* area panda ngomong */
+        .panda-talk {
+            background: #ffeac2;
+            border-radius: 80px 80px 80px 20px;
+            padding: 18px 28px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 6px solid white;
+            box-shadow: 0 10px 0 #dc9a7c, 0 12px 25px #7a4d3b;
+        }
+
+        .panda-avatar {
+            font-size: 3.2rem;
+            background: #fde4c2;
+            border-radius: 50%;
+            padding: 8px;
+            box-shadow: 0 6px 0 #b48464;
+        }
+
+        .bubble-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #42332b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bamboo-small {
+            background: #6f9e5f;
+            padding: 8px 18px;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* grid permainan */
+        .panda-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        /* kartu bayi panda & teman-teman */
+        .panda-card {
+            aspect-ratio: 1 / 1;
+            background: #ffe1bd;
+            background: radial-gradient(circle at 20% 30%, #fff5e6, #ffdbb5);
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 14px 0 #b77f63, 0 16px 25px #4f3529;
+            border: 6px solid #fffcf0;
+            transition: 0.1s ease;
+            padding: 10px;
+            position: relative;
+        }
+
+        .panda-card:hover {
+            transform: scale(0.97);
+            box-shadow: 0 8px 0 #b77f63, 0 16px 25px #4f3529;
+        }
+
+        .panda-card.flipped, .panda-card.matched {
+            background: radial-gradient(circle at 20% 30%, #fffef7, #ffefcf);
+            box-shadow: 0 6px 0 #a5735b, 0 16px 25px #3b2a21;
+            border: 6px solid #fffef9;
+        }
+
+        .panda-card.matched {
+            background: radial-gradient(circle at 20% 30%, #f3ffd9, #d4eac4);
+            border: 6px solid #fefbcd;
+            opacity: 0.9;
+            pointer-events: none;
+            box-shadow: 0 6px 0 #719b6b, 0 12px 20px #35523b;
+        }
+
+        .card-emoji {
+            font-size: 4.5rem;
+            line-height: 1;
+            filter: drop-shadow(5px 10px 4px #8a6653);
+            margin-bottom: 6px;
+        }
+
+        .card-label {
+            font-size: 1rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(2px);
+            padding: 6px 18px;
+            border-radius: 60px;
+            color: #5c3d32;
+            border: 3px solid white;
+            box-shadow: 0 4px 0 #b38b7a;
+            text-transform: uppercase;
+        }
+
+        .panda-card.matched .card-label {
+            background: #bbd8b1;
+            color: #1d4d2b;
+        }
+
+        /* footer panda */
+        .panda-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffddb2;
+            border-radius: 100px;
+            padding: 18px 30px;
+            border: 6px solid #fffcdf;
+            box-shadow: 0 12px 0 #b98268, 0 15px 25px #6d4d3d;
+            margin-top: 15px;
+        }
+
+        .panda-message {
+            font-size: 1.5rem;
+            color: #3c2c24;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-panda-reset {
+            background: linear-gradient(145deg, #fea7a7, #ff8484);
+            border: none;
+            border-radius: 60px;
+            padding: 14px 38px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fff9dd;
+            border-bottom: 12px solid #a14545;
+            cursor: pointer;
+            transition: 0.08s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 2px 2px 0 #622a2a;
+            letter-spacing: 3px;
+            box-shadow: 0 8px 15px #3a2828;
+        }
+
+        .btn-panda-reset:active {
+            transform: translateY(8px);
+            border-bottom-width: 4px;
+        }
+
+        .bamboo-treasure {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #fdebb3;
+            padding: 8px 25px;
+            border-radius: 50px;
+            border: 4px solid #fff6d3;
+            font-size: 1.6rem;
+            color: #3f6123;
+        }
+
+        @media (max-width: 750px) {
+            .panda-grid { grid-template-columns: repeat(3, 1fr); }
+            .panda-logo h1 { font-size: 1.8rem; }
+        }
+        @media (max-width: 550px) {
+            .panda-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="panda-world">
+        <!-- hiasan awan lucu -->
+        <div class="cloud-deco">
+            <span class="cloud">☁️</span>
+            <span class="cloud">☁️☁️</span>
+            <span class="cloud">🌸</span>
+            <span class="cloud">☁️</span>
+        </div>
+
+        <!-- Header panda -->
+        <div class="panda-header">
+            <div class="panda-logo">
+                <span>🐼🌸</span>
+                <h1>DUNIA BAYI PANDA</h1>
+            </div>
+            <div class="bamboo-score">
+                <span class="bamboo-icon">🎋</span>
+                <span class="score-number" id="bambooScore">0/8</span>
+            </div>
+        </div>
+
+        <!-- Panda ngobrol -->
+        <div class="panda-talk">
+            <div class="panda-avatar">🐼💬</div>
+            <div class="bubble-text" id="pandaSpeech">
+                <span>Hai! Ayo temukan pasangan teman-temanku!</span>
+                <span class="bamboo-small">🎋 rebung untukmu</span>
+            </div>
+        </div>
+
+        <!-- GRID KARTU BAYI PANDA & TEMAN-TEMAN -->
+        <div class="panda-grid" id="pandaCardGrid"></div>
+
+        <!-- Footer lucu -->
+        <div class="panda-footer">
+            <div class="panda-message" id="pandaMessage">
+                <span>🎋🐼</span> Cocokkan semua gambar!
+            </div>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <div class="bamboo-treasure">
+                    <span>🧺</span>
+                    <span id="bambooCount">0/8</span>
+                </div>
+                <button class="btn-panda-reset" id="resetPandaBtn">
+                    <span>🔄🎋</span> MAIN LAGI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            "use strict";
+
+            // ------------------------------------------------------------
+            // DUNIA BAYI PANDA - TEMAN-TEMAN LUCU (8 PASANG = 16 KARTU)
+            // ------------------------------------------------------------
+            const BABY_PANDA_FRIENDS = [
+                { id: 1, name: 'PANDA', icon: '🐼', desc: 'Bayi Panda' },
+                { id: 2, name: 'KELINCI', icon: '🐰', desc: 'Kelinci Putih' },
+                { id: 3, name: 'MONYET', icon: '🐵', desc: 'Monyet Lucu' },
+                { id: 4, name: 'GAJAH', icon: '🐘', desc: 'Gajah Kecil' },
+                { id: 5, name: 'BURUNG', icon: '🐦', desc: 'Burung Biru' },
+                { id: 6, name: 'KOALA', icon: '🐨', desc: 'Koala Gemuk' },
+                { id: 7, name: 'BERUANG', icon: '🐻', desc: 'Beruang Madu' },
+                { id: 8, name: 'PANDA MERAH', icon: '🦝', desc: 'Panda Merah' }
+            ];
+
+            const TOTAL_PAIRS = BABY_PANDA_FRIENDS.length; // 8 pasang
+            const TOTAL_CARDS = TOTAL_PAIRS * 2;
+
+            // State game
+            let cards = [];
+            let flippedIndexes = [];
+            let lockBoard = false;
+            let matchedPairs = 0;
+            let gameCompleted = false;
+
+            // Elemen DOM
+            const gridEl = document.getElementById('pandaCardGrid');
+            const bambooScoreEl = document.getElementById('bambooScore');
+            const pandaSpeechEl = document.getElementById('pandaSpeech');
+            const pandaMessageEl = document.getElementById('pandaMessage');
+            const bambooCountEl = document.getElementById('bambooCount');
+            const resetBtn = document.getElementById('resetPandaBtn');
+
+            // Acak array (Fisher–Yates)
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            // Bangun deck kartu (setiap hewan muncul 2x)
+            function buildDeck() {
+                let deck = [];
+                BABY_PANDA_FRIENDS.forEach((friend) => {
+                    deck.push({
+                        uniqueId: crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2) + 'a',
+                        friendId: friend.id,
+                        name: friend.name,
+                        icon: friend.icon,
+                        desc: friend.desc,
+                        matched: false,
+                        flipped: false
+                    });
+                    deck.push({
+                        uniqueId: crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2) + 'b',
+                        friendId: friend.id,
+                        name: friend.name,
+                        icon: friend.icon,
+                        desc: friend.desc,
+                        matched: false,
+                        flipped: false
+                    });
+                });
+                return shuffleArray(deck);
+            }
+
+            // Update skor rebung
+            function updateScoreUI() {
+                bambooScoreEl.innerText = `${matchedPairs}/${TOTAL_PAIRS}`;
+                bambooCountEl.innerText = `${matchedPairs}/${TOTAL_PAIRS}`;
+            }
+
+            // Cek apakah semua pasangan sudah ditemukan
+            function checkAllMatched() {
+                if (matchedPairs === TOTAL_PAIRS) {
+                    gameCompleted = true;
+                    pandaSpeechEl.innerHTML = '<span>🎉🐼🎉</span> YAY! Kamu menemukan semua temanku! Terima kasih! 🎋🧺';
+                    pandaMessageEl.innerHTML = '<span>🏆🐼🏆</span> PANDA HAPPY! KAMU JUARA!';
+                    
+                    // Hiasan menang: semua kartu jadi glow
+                    document.querySelectorAll('.panda-card').forEach(card => {
+                        card.style.boxShadow = '0 0 20px 8px #ffe484, 0 6px 0 #719b6b';
+                        card.style.transition = '0.3s';
+                    });
+                } else {
+                    pandaMessageEl.innerHTML = '<span>🎋🐼</span> Cocokkan semua gambar!';
+                }
+            }
+
+            // Render kartu ke grid
+            function renderBoard() {
+                if (!gridEl) return;
+                gridEl.innerHTML = '';
+
+                cards.forEach((card, index) => {
+                    const cardDiv = document.createElement('div');
+                    cardDiv.className = 'panda-card';
+                    
+                    if (card.matched) {
+                        cardDiv.classList.add('matched');
+                    }
+                    
+                    if (card.flipped || card.matched) {
+                        cardDiv.classList.add('flipped');
+                    }
+
+                    // Emoji besar
+                    const emojiEl = document.createElement('div');
+                    emojiEl.className = 'card-emoji';
+                    emojiEl.textContent = (card.flipped || card.matched) ? card.icon : '❓';
+                    
+                    // Label nama
+                    const labelEl = document.createElement('div');
+                    labelEl.className = 'card-label';
+                    labelEl.textContent = (card.flipped || card.matched) ? card.name : '???';
+                    
+                    cardDiv.appendChild(emojiEl);
+                    cardDiv.appendChild(labelEl);
+
+                    // Event klik
+                    cardDiv.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        handleCardClick(index);
+                    });
+
+                    gridEl.appendChild(cardDiv);
+                });
+            }
+
+            // Handler klik kartu
+            function handleCardClick(index) {
+                // Cek lock / game selesai
+                if (lockBoard || gameCompleted) return;
+                
+                const currentCard = cards[index];
+                
+                // Cegah kartu sudah match / flipped / ada di flippedIndexes
+                if (currentCard.matched) return;
+                if (currentCard.flipped) return;
+                if (flippedIndexes.includes(index)) return;
+
+                // Buka kartu jika kurang dari 2
+                if (flippedIndexes.length < 2) {
+                    currentCard.flipped = true;
+                    flippedIndexes.push(index);
+                    renderBoard();
+
+                    // Jika sudah 2 kartu terbuka, cek kecocokan
+                    if (flippedIndexes.length === 2) {
+                        lockBoard = true;
+                        
+                        const idx1 = flippedIndexes[0];
+                        const idx2 = flippedIndexes[1];
+                        const card1 = cards[idx1];
+                        const card2 = cards[idx2];
+
+                        // Cocok? (berdasarkan friendId)
+                        if (card1.friendId === card2.friendId) {
+                            // MATCH!
+                            card1.matched = true;
+                            card2.matched = true;
+                            card1.flipped = true;
+                            card2.flipped = true;
+                            
+                            matchedPairs++;
+                            updateScoreUI();
+                            
+                            // Kosongkan flipped indexes dan unlock
+                            flippedIndexes = [];
+                            lockBoard = false;
+                            
+                            renderBoard();
+                            checkAllMatched();
+
+                            // Panda senang!
+                            pandaSpeechEl.innerHTML = `<span>🐼💖</span> Yey! Pasangan ${card1.name} ditemukan! +1 rebung 🎋`;
+                            
+                            // Efek suara? (imajinasi)
+                        } else {
+                            // TIDAK COCOK -> balik setelah jeda (700ms)
+                            pandaSpeechEl.innerHTML = `<span>🐼🤔</span> Bukan pasangan, coba lagi!`;
+                            
+                            setTimeout(() => {
+                                // Pastikan kartu belum di-match saat timeout
+                                if (!cards[idx1].matched) cards[idx1].flipped = false;
+                                if (!cards[idx2].matched) cards[idx2].flipped = false;
+                                
+                                flippedIndexes = [];
+                                lockBoard = false;
+                                renderBoard();
+                                
+                                pandaSpeechEl.innerHTML = '<span>🐼🎋</span> Ayo cari pasangan lagi!';
+                            }, 700);
+                        }
+                    }
+                }
+            }
+
+            // Reset game
+            function resetGame() {
+                // Buat deck baru dan acak
+                cards = buildDeck();
+                flippedIndexes = [];
+                lockBoard = false;
+                matchedPairs = 0;
+                gameCompleted = false;
+                
+                updateScoreUI();
+                renderBoard();
+                
+                // Setel ulang pesan-pesan lucu
+                pandaSpeechEl.innerHTML = '<span>🐼💬</span> Hai! Ayo temukan pasangan teman-temanku! <span class="bamboo-small">🎋 rebung untukmu</span>';
+                pandaMessageEl.innerHTML = '<span>🎋🐼</span> Cocokkan semua gambar!';
+                
+                // Reset efek glow
+                setTimeout(() => {
+                    document.querySelectorAll('.panda-card').forEach(card => {
+                        card.style.boxShadow = '';
+                    });
+                }, 10);
+            }
+
+            // Inisialisasi
+            function init() {
+                resetGame();
+                
+                // Event listener tombol reset
+                resetBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    resetGame();
+                });
+            }
+
+            init();
+        })();
+    </script>
+
+    <!-- Penjelasan: Game mencocokkan gambar dengan tema bayi panda & teman-teman hutan -->
+</body>
+</html>
